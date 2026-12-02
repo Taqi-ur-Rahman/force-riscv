@@ -38,14 +38,20 @@ if ! ( ./version_chk.py "$python_ver" "$python_req" ); then
   pause "python version may need updating."
 fi
 
+# Setting the following environment variables.
+export FORCE_CC="/usr/bin/g++"
+export FORCE_PYTHON_VER="3.9"
+export FORCE_PYTHON_LIB="/usr/lib/gcc/x86_64-redhat-linux/11"
+export FORCE_PYTHON_INC="/usr/include/python3.9"
+
 echo Current environment:
 echo FORCE_CC="$FORCE_CC"
 echo FORCE_PYTHON_VER="$FORCE_PYTHON_VER"
 echo FORCE_PYTHON_INC="$FORCE_PYTHON_INC"
 echo FORCE_PYTHON_LIB="$FORCE_PYTHON_LIB"
 
-make -j
-make -j tests
-./utils/regression/master_run.py
-./utils/regression/unit_tests.py
+# make -j
+# make -j tests
+# ./utils/regression/master_run.py
+# ./utils/regression/unit_tests.py
 

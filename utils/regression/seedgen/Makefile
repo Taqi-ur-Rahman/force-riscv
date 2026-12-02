@@ -20,7 +20,7 @@ include Makefile.target
 include ../../../utils/make/Makefile.common
 
 #We need to replace LFLAGS with a new definition here because pybind11 does not want us to link explicitly with the Python lib
-LFLAGS = -lpthread -static-libstdc++ -static-libgcc -lutil -ldl -rdynamic
+LFLAGS = -lpthread -static-libgcc -lutil -ldl -rdynamic
 MYPYBINDFLAGS = -shared -fPIC
 
 #CFLAGS := $(CFLAGS) -DUNIT_TEST

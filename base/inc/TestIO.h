@@ -19,6 +19,7 @@
 #include <map>
 
 #include "Defines.h"
+#include <string>
 
 namespace Force {
 
