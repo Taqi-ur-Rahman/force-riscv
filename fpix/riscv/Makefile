@@ -38,7 +38,7 @@ ifeq (0, $(words $(findstring $(MAKECMDGOALS), $(NODEPS))))
 -include $(ALL_DEPS)
 endif
 
-$(DEP_DIR)/%.d: %.cc
+$(DEP_DIR)/%.d: %.cc inc/usage.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INC_PATHS) -MM -MT '$(patsubst $(DEP_DIR)/%.d,$(OBJ_DIR)/%.o,$@)' $< -MF $@
 

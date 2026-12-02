@@ -225,7 +225,10 @@ def execute_command(cmd):
 
 
 def log_output(output, test_path, file_name):
-    with open(os.path.join(test_path, "bin", file_name), "w") as log_file:
+    log_dir = os.path.join(test_path, "bin")
+    os.makedirs(log_dir, exist_ok=True)
+
+    with open(os.path.join(log_dir, file_name), "w") as log_file:
         log_file.write(output)
 
 
